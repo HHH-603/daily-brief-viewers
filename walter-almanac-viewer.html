@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walter · Daily Almanac Viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --text: #ffffff;
+    --text-secondary: #a1a1a6;
+    --accent: #0a84ff;
+    --accent-hover: #409cff;
+    --border: #38383a;
+    --spacing: 28px;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 56px var(--spacing) 96px;
+  }
+  header {
+    margin-bottom: 48px;
+  }
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+  }
+  .meta {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.2px;
+  }
+  .loader {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .loader h2 {
+    font-size: 24px;
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+  input[type="file"] { display: none; }
+  .file-label {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 16px;
+  }
+  .file-label:hover { background: var(--accent-hover); }
+  .drop-zone {
+    margin-top: 20px;
+    padding: 28px;
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+  .drop-zone.dragover {
+    border-color: var(--accent);
+    background: rgba(10, 132, 255, 0.12);
+  }
+  section {
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .content {
+    white-space: pre-wrap;
+  }
+  .content p { margin: 0 0 14px; }
+  .content ul, .content ol {
+    margin: 0 0 14px;
+    padding-left: 26px;
+  }
+  .content li { margin-bottom: 6px; }
+  .error {
+    color: #ff453a;
+    background: rgba(255, 69, 58, 0.12);
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+  }
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 40px 18px 72px; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1 id="title">◆ Daily Almanac</h1>
+    <div class="meta" id="meta">Walter · Load a JSON edition</div>
+  </header>
+
+  <div class="loader" id="loader">
+    <h2>Load Almanac Edition</h2>
+    <p style="color: var(--text-secondary); margin: 0 0 22px;">Drop or choose a JSON file. Layout locked to Walter’s almanac system.</p>
+    <label class="file-label" for="fileInput">Choose JSON File</label>
+    <input type="file" id="fileInput" accept=".json,application/json">
+    <div class="drop-zone" id="dropZone">or drop a .json file here</div>
+    <div id="error" class="error" style="display:none;"></div>
+  </div>
+
+  <div id="content" style="display:none;"></div>
+
+  <footer>
+    Walter · Daily Almanac Viewer · Single reusable HTML
+  </footer>
+</div>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const dropZone = document.getElementById('dropZone');
+const loader = document.getElementById('loader');
+const contentDiv = document.getElementById('content');
+const titleEl = document.getElementById('title');
+const metaEl = document.getElementById('meta');
+const errorEl = document.getElementById('error');
+
+function showError(msg) {
+  errorEl.textContent = msg;
+  errorEl.style.display = 'block';
+}
+function hideError() { errorEl.style.display = 'none'; }
+
+function validateEdition(data) {
+  const errors = [];
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    errors.push('Root must be a JSON object.');
+    return errors;
+  }
+  if (typeof data.title !== 'string' || !data.title.trim()) {
+    errors.push('Missing or invalid "title" (must be a non-empty string).');
+  }
+  if (data.date !== undefined && typeof data.date !== 'string') {
+    errors.push('"date" must be a string if present.');
+  }
+  if (data.type !== undefined && typeof data.type !== 'string') {
+    errors.push('"type" must be a string if present.');
+  }
+  if (!Array.isArray(data.sections)) {
+    errors.push('"sections" must be an array.');
+  } else {
+    data.sections.forEach((sec, i) => {
+      if (!sec || typeof sec !== 'object') {
+        errors.push(`Section ${i + 1} is not an object.`);
+        return;
+      }
+      if (typeof sec.heading !== 'string' || !sec.heading.trim()) {
+        errors.push(`Section ${i + 1}: missing or invalid "heading".`);
+      }
+      if (typeof sec.content !== 'string') {
+        errors.push(`Section ${i + 1}: "content" must be a string.`);
+      }
+    });
+  }
+  return errors;
+}
+
+function renderEdition(data) {
+  hideError();
+  const errors = validateEdition(data);
+  if (errors.length) {
+    showError(errors.join(' | '));
+    return;
+  }
+  titleEl.textContent = data.title;
+  const metaParts = [];
+  if (data.date) metaParts.push(data.date);
+  if (data.type) metaParts.push(data.type);
+  metaEl.textContent = metaParts.join(' · ') || 'Walter';
+
+  contentDiv.innerHTML = '';
+  const sections = data.sections;
+  if (sections.length === 0) {
+    contentDiv.innerHTML = '<p style="color:var(--text-secondary)">No sections found.</p>';
+  } else {
+    sections.forEach(section => {
+      const sec = document.createElement('section');
+      const h2 = document.createElement('h2');
+      h2.textContent = section.heading;
+      sec.appendChild(h2);
+      const cont = document.createElement('div');
+      cont.className = 'content';
+      cont.innerHTML = (section.content || '').split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+      sec.appendChild(cont);
+      contentDiv.appendChild(sec);
+    });
+  }
+  loader.style.display = 'none';
+  contentDiv.style.display = 'block';
+  document.title = data.title;
+}
+
+function handleFile(file) {
+  if (!file) return;
+  if (!file.name.endsWith('.json') && file.type !== 'application/json') {
+    showError('Please select a .json file.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      renderEdition(data);
+    } catch (err) {
+      showError('Failed to parse JSON: ' + err.message);
+    }
+  };
+  reader.onerror = () => showError('Error reading file.');
+  reader.readAsText(file);
+}
+
+fileInput.addEventListener('change', (e) => {
+  if (e.target.files.length) handleFile(e.target.files[0]);
+});
+dropZone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  dropZone.classList.add('dragover');
+});
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+</script>
+</body>
+</html>
