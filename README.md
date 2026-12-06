@@ -4,6 +4,8 @@ Standalone HTML viewers for the Daily Almanac (Walter), the DSA Caucus Brief (Ep
 
 Each viewer loads its latest edition on open. The file picker and drag-and-drop stay on the page when that fetch fails (missing file, offline, or `file://`) or when the JSON does not pass validation.
 
+The three viewers and the index share `brief.css`. Walter, Ephraim, and Morpheus keep only an accent color (`#0a84ff`, `#ff6b4a`, `#00d4c8`). Type is New York / SF via `ui-serif`, `system-ui`, and `ui-monospace`, with IBM Plex as the fallback.
+
 ## Publishing contract
 
 Bots commit JSON to the **repository root**, in the same directory as the viewer HTML. GitHub Pages serves that directory as the site root (`.nojekyll` is already present). Do not put the live files under `examples/`. The viewers never auto-load from there.
