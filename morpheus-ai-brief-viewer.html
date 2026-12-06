@@ -1,1 +1,721 @@
-FULL_MORPHEUS_CONTENT_HERE
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05080a">
+<title>Morpheus · AI Feature Brief Viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05080a;
+    --surface: #12161a;
+    --text: #f0f4f8;
+    --text-secondary: #8e9eae;
+    --accent: #00d4c8;
+    --accent-hover: #33e0d6;
+    --border: #2a333a;
+    --spacing: 30px;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    overflow-wrap: break-word;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 60px var(--spacing) 100px;
+    padding:
+      calc(60px + constant(safe-area-inset-top))
+      calc(var(--spacing) + constant(safe-area-inset-right))
+      calc(100px + constant(safe-area-inset-bottom))
+      calc(var(--spacing) + constant(safe-area-inset-left));
+    padding:
+      calc(60px + env(safe-area-inset-top, 0px))
+      calc(var(--spacing) + env(safe-area-inset-right, 0px))
+      calc(100px + env(safe-area-inset-bottom, 0px))
+      calc(var(--spacing) + env(safe-area-inset-left, 0px));
+  }
+  header {
+    margin-bottom: 52px;
+  }
+  h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin: 0 0 14px 0;
+    letter-spacing: -1px;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+  .meta {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    overflow-wrap: anywhere;
+  }
+  .loader {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 44px 36px;
+    text-align: center;
+    margin-bottom: 52px;
+  }
+  .loader h2 {
+    font-size: 24px;
+    margin: 0 0 18px;
+    font-weight: 600;
+  }
+  input[type="file"] { display: none; }
+  .file-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    background: var(--accent);
+    color: #041210;
+    padding: 12px 28px;
+    border-radius: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 16px;
+  }
+  .file-label:hover { background: var(--accent-hover); }
+  .drop-zone {
+    margin-top: 22px;
+    padding: 30px;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+  .drop-zone.dragover {
+    border-color: var(--accent);
+    background: rgba(0, 212, 200, 0.1);
+  }
+  section {
+    margin-bottom: 52px;
+    min-width: 0;
+  }
+  h2 {
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+  .content {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .content p { margin: 0 0 16px; }
+  .content > :first-child { margin-top: 0; }
+  .content h3,
+  .content h4,
+  .content h5,
+  .content h6 {
+    font-weight: 600;
+    line-height: 1.28;
+    margin: 1.15em 0 0.45em;
+    overflow-wrap: anywhere;
+  }
+  .content h3 { font-size: 22px; }
+  .content h4 { font-size: 20px; }
+  .content h5 { font-size: 18.5px; }
+  .content h6 { font-size: 16.5px; }
+  .content ul, .content ol {
+    margin: 0 0 16px;
+    padding-left: 1.35em;
+  }
+  .content li { margin-bottom: 6px; }
+  .content li > ul, .content li > ol { margin: 6px 0 0; }
+  .content blockquote {
+    margin: 0 0 16px;
+    padding: 2px 0 2px 14px;
+    border-left: 3px solid var(--accent);
+  }
+  .content blockquote p { margin: 0; }
+  .content a, .content a:visited {
+    color: var(--accent);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .content code {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92em;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .content pre, .content table {
+    display: block;
+    max-width: 100%;
+    margin: 0 0 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .content pre {
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+  }
+  .content pre code {
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+    background: none;
+    padding: 0;
+  }
+  .content hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+  }
+  .content strong { font-weight: 600; }
+  .load-note {
+    margin: 16px auto 0;
+    max-width: 52ch;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+  .error {
+    color: #ff453a;
+    background: rgba(255, 69, 58, 0.14);
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 18px;
+  }
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .container {
+      padding: 40px 16px 64px;
+      padding:
+        calc(40px + constant(safe-area-inset-top))
+        calc(16px + constant(safe-area-inset-right))
+        calc(64px + constant(safe-area-inset-bottom))
+        calc(16px + constant(safe-area-inset-left));
+      padding:
+        calc(40px + env(safe-area-inset-top, 0px))
+        calc(16px + env(safe-area-inset-right, 0px))
+        calc(64px + env(safe-area-inset-bottom, 0px))
+        calc(16px + env(safe-area-inset-left, 0px));
+    }
+    h1 { font-size: 32px; }
+    h2 { font-size: 22px; }
+    .content h3 { font-size: 19px; }
+    .content h4 { font-size: 18px; }
+    .content h5 { font-size: 17px; }
+    .content h6 { font-size: 16px; }
+    .loader { padding: 28px 16px; }
+  }
+  @media (max-width: 400px) {
+    body { font-size: 15.5px; }
+    .container {
+      padding: 32px 14px 52px;
+      padding:
+        calc(32px + constant(safe-area-inset-top))
+        calc(14px + constant(safe-area-inset-right))
+        calc(52px + constant(safe-area-inset-bottom))
+        calc(14px + constant(safe-area-inset-left));
+      padding:
+        calc(32px + env(safe-area-inset-top, 0px))
+        calc(14px + env(safe-area-inset-right, 0px))
+        calc(52px + env(safe-area-inset-bottom, 0px))
+        calc(14px + env(safe-area-inset-left, 0px));
+    }
+    h1 { font-size: 28px; letter-spacing: -0.5px; }
+    h2 { font-size: 20px; }
+    .content h3 { font-size: 17.5px; }
+    .content h4 { font-size: 16.5px; }
+    .content h5 { font-size: 16px; }
+    .content h6 { font-size: 15px; }
+    .meta { font-size: 13px; }
+    .loader { padding: 22px 14px; }
+  }
+  @media (pointer: coarse) {
+    .drop-zone { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1 id="title">AI Feature Brief</h1>
+    <div class="meta" id="meta">Morpheus · Load a JSON edition</div>
+  </header>
+
+  <div class="loader" id="loader">
+    <h2>Load AI Brief Edition</h2>
+    <p style="color: var(--text-secondary); margin: 0 0 24px;">Loads the latest edition automatically. Or drop or choose a JSON file. Layout locked to Morpheus’s brief system.</p>
+    <label class="file-label" for="fileInput">Choose JSON File</label>
+    <input type="file" id="fileInput" accept=".json,application/json">
+    <div class="drop-zone" id="dropZone">or drop a .json file here</div>
+    <p id="loadNote" class="load-note" style="display:none;"></p>
+    <div id="error" class="error" style="display:none;"></div>
+  </div>
+
+  <div id="content" style="display:none;"></div>
+
+  <footer>
+    Morpheus · AI Feature Brief Viewer · Single reusable HTML
+  </footer>
+</div>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const dropZone = document.getElementById('dropZone');
+const loader = document.getElementById('loader');
+const contentDiv = document.getElementById('content');
+const titleEl = document.getElementById('title');
+const metaEl = document.getElementById('meta');
+const errorEl = document.getElementById('error');
+const loadNoteEl = document.getElementById('loadNote');
+const LATEST_EDITION = 'morpheus-ai-brief-latest.json';
+let userPickedFile = false;
+
+function setLoadNote(msg) {
+  if (!msg) {
+    loadNoteEl.textContent = '';
+    loadNoteEl.style.display = 'none';
+    return;
+  }
+  loadNoteEl.textContent = msg;
+  loadNoteEl.style.display = 'block';
+}
+
+function plainJsonName(value) {
+  if (typeof value !== 'string') return null;
+  if (value.includes('..') || value.includes('/') || value.includes('\\')) return null;
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\.json$/.test(value)) return null;
+  return value;
+}
+
+function showError(msg) {
+  errorEl.textContent = msg;
+  errorEl.style.display = 'block';
+}
+function hideError() { errorEl.style.display = 'none'; }
+
+function validateEdition(data) {
+  const errors = [];
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    errors.push('Root must be a JSON object.');
+    return errors;
+  }
+  if (typeof data.title !== 'string' || !data.title.trim()) {
+    errors.push('Missing or invalid "title" (must be a non-empty string).');
+  }
+  if (data.date !== undefined && typeof data.date !== 'string') {
+    errors.push('"date" must be a string if present.');
+  }
+  if (data.type !== undefined && typeof data.type !== 'string') {
+    errors.push('"type" must be a string if present.');
+  }
+  if (!Array.isArray(data.sections)) {
+    errors.push('"sections" must be an array.');
+  } else {
+    data.sections.forEach((sec, i) => {
+      if (!sec || typeof sec !== 'object') {
+        errors.push(`Section ${i + 1} is not an object.`);
+        return;
+      }
+      if (typeof sec.heading !== 'string' || !sec.heading.trim()) {
+        errors.push(`Section ${i + 1}: missing or invalid "heading".`);
+      }
+      if (typeof sec.content !== 'string') {
+        errors.push(`Section ${i + 1}: "content" must be a string.`);
+      }
+    });
+  }
+  return errors;
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function safeUrl(raw) {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed || /[\u0000-\u001F\s]/.test(trimmed)) return null;
+  let url;
+  try {
+    url = new URL(trimmed);
+  } catch (err) {
+    return null;
+  }
+  const protocol = url.protocol.toLowerCase();
+  if (protocol !== 'http:' && protocol !== 'https:' && protocol !== 'mailto:') return null;
+  return url.href;
+}
+
+function linkHtml(innerHtml, rawUrl) {
+  const href = safeUrl(rawUrl);
+  if (!href) return innerHtml;
+  return '<a href="' + escapeHtml(href) + '" rel="noopener noreferrer" target="_blank">' + innerHtml + '</a>';
+}
+
+function trimUrlTail(url) {
+  let end = url.length;
+  while (end > 0 && /[.,;:!?)\]"']/.test(url[end - 1])) {
+    if (url[end - 1] === ')') {
+      const head = url.slice(0, end);
+      const open = (head.match(/\(/g) || []).length;
+      const close = (head.match(/\)/g) || []).length;
+      if (close <= open) break;
+    }
+    end--;
+  }
+  return url.slice(0, end);
+}
+
+function matchLink(rest) {
+  if (rest[0] !== '[') return null;
+  const closeLabel = rest.indexOf(']');
+  if (closeLabel < 2 || rest[closeLabel + 1] !== '(') return null;
+  const label = rest.slice(1, closeLabel);
+  if (label.includes('\n')) return null;
+  let i = closeLabel + 2;
+  let depth = 1;
+  while (i < rest.length && depth > 0) {
+    const ch = rest[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') depth--;
+    if (depth === 0) break;
+    if (/\s/.test(ch)) return null;
+    i++;
+  }
+  if (depth !== 0) return null;
+  const url = rest.slice(closeLabel + 2, i).trim();
+  if (!url) return null;
+  return { label: label, url: url, length: i + 1 };
+}
+
+function renderInline(src) {
+  let out = '';
+  let i = 0;
+  while (i < src.length) {
+    const rest = src.slice(i);
+
+    if (rest.startsWith('`')) {
+      const end = src.indexOf('`', i + 1);
+      if (end !== -1) {
+        out += '<code>' + escapeHtml(src.slice(i + 1, end)) + '</code>';
+        i = end + 1;
+        continue;
+      }
+    }
+
+    const link = matchLink(rest);
+    if (link) {
+      const href = safeUrl(link.url);
+      if (href) out += linkHtml(renderInline(link.label), link.url);
+      else out += escapeHtml(rest.slice(0, link.length));
+      i += link.length;
+      continue;
+    }
+
+    const auto = /^<((?:https?:\/\/|mailto:)[^>\s]+)>/i.exec(rest);
+    if (auto) {
+      out += linkHtml(escapeHtml(auto[1]), auto[1]);
+      i += auto[0].length;
+      continue;
+    }
+
+    if (rest.startsWith('**')) {
+      const end = src.indexOf('**', i + 2);
+      if (end !== -1) {
+        out += '<strong>' + renderInline(src.slice(i + 2, end)) + '</strong>';
+        i = end + 2;
+        continue;
+      }
+    }
+
+    if (rest[0] === '*' && rest[1] !== '*') {
+      const end = src.indexOf('*', i + 1);
+      if (end > i + 1 && src[end + 1] !== '*') {
+        out += '<em>' + renderInline(src.slice(i + 1, end)) + '</em>';
+        i = end + 1;
+        continue;
+      }
+    }
+
+    const bare = /^(?:https?:\/\/|mailto:)[^\s<]+/i.exec(rest);
+    if (bare) {
+      const url = trimUrlTail(bare[0]);
+      if (safeUrl(url)) {
+        out += linkHtml(escapeHtml(url), url);
+        i += url.length;
+        continue;
+      }
+    }
+
+    const next = rest.search(/[`\[<*]|(?:https?:\/\/|mailto:)/i);
+    if (next === -1) {
+      out += escapeHtml(rest);
+      break;
+    }
+    if (next === 0) {
+      out += escapeHtml(rest[0]);
+      i += 1;
+      continue;
+    }
+    out += escapeHtml(rest.slice(0, next));
+    i += next;
+  }
+  return out;
+}
+
+function isBlank(line) {
+  return /^\s*$/.test(line);
+}
+
+function headingParts(line) {
+  const match = /^(#{1,6})\s+(\S.*?)\s*#*\s*$/.exec(line);
+  return match ? { hashes: match[1].length, text: match[2] } : null;
+}
+
+function isHr(line) {
+  return /^(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line);
+}
+
+function isQuote(line) {
+  return /^>\s?/.test(line);
+}
+
+function listItem(line) {
+  const match = /^(\s*)([-*+]|\d+\.)\s+(.+)$/.exec(line);
+  if (!match) return null;
+  const indent = match[1].replace(/\t/g, '  ').length;
+  return {
+    level: Math.floor(indent / 2),
+    ordered: /^\d+\.$/.test(match[2]),
+    text: match[3]
+  };
+}
+
+function startsBlock(line) {
+  return !!headingParts(line) || isHr(line) || isQuote(line) || !!listItem(line);
+}
+
+function parseList(lines, start, minLevel) {
+  const first = listItem(lines[start]);
+  const ordered = first.ordered;
+  const tag = ordered ? 'ol' : 'ul';
+  let html = '<' + tag + '>';
+  let i = start;
+  while (i < lines.length && !isBlank(lines[i])) {
+    const item = listItem(lines[i]);
+    if (!item || item.level < minLevel) break;
+    if (item.level === minLevel && item.ordered !== ordered) break;
+    if (item.level > minLevel) break;
+    i++;
+    let inner = renderInline(item.text);
+    if (i < lines.length && !isBlank(lines[i])) {
+      const next = listItem(lines[i]);
+      if (next && next.level > minLevel) {
+        const nested = parseList(lines, i, next.level);
+        inner += nested.html;
+        i = nested.next;
+      }
+    }
+    html += '<li>' + inner + '</li>';
+  }
+  html += '</' + tag + '>';
+  return { html: html, next: i };
+}
+
+function renderMarkdown(src) {
+  const lines = String(src == null ? '' : src).replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+  let html = '';
+  let i = 0;
+  while (i < lines.length) {
+    if (isBlank(lines[i])) {
+      i++;
+      continue;
+    }
+    const heading = headingParts(lines[i]);
+    if (heading) {
+      const level = Math.min(heading.hashes + 2, 6);
+      html += '<h' + level + '>' + renderInline(heading.text) + '</h' + level + '>';
+      i++;
+      continue;
+    }
+    if (isHr(lines[i])) {
+      html += '<hr>';
+      i++;
+      continue;
+    }
+    if (isQuote(lines[i])) {
+      const parts = [];
+      while (i < lines.length && isQuote(lines[i])) {
+        parts.push(renderInline(lines[i].replace(/^>\s?/, '')));
+        i++;
+      }
+      html += '<blockquote><p>' + parts.join('<br>') + '</p></blockquote>';
+      continue;
+    }
+    if (listItem(lines[i])) {
+      const parsed = parseList(lines, i, listItem(lines[i]).level);
+      html += parsed.html;
+      i = parsed.next;
+      continue;
+    }
+    const parts = [];
+    while (i < lines.length && !isBlank(lines[i]) && !startsBlock(lines[i])) {
+      parts.push(renderInline(lines[i]));
+      i++;
+    }
+    html += '<p>' + parts.join('<br>') + '</p>';
+  }
+  return html;
+}
+
+
+function renderEdition(data) {
+  hideError();
+  const errors = validateEdition(data);
+  if (errors.length) {
+    showError(errors.join(' | '));
+    return;
+  }
+  titleEl.textContent = data.title;
+  const metaParts = [];
+  if (data.date) metaParts.push(data.date);
+  if (data.type) metaParts.push(data.type);
+  metaEl.textContent = metaParts.join(' · ') || 'Morpheus';
+
+  contentDiv.innerHTML = '';
+  const sections = data.sections;
+  if (sections.length === 0) {
+    contentDiv.innerHTML = '<p style="color:var(--text-secondary)">No sections found.</p>';
+  } else {
+    sections.forEach(section => {
+      const sec = document.createElement('section');
+      const h2 = document.createElement('h2');
+      h2.textContent = section.heading;
+      sec.appendChild(h2);
+      const cont = document.createElement('div');
+      cont.className = 'content';
+      cont.innerHTML = renderMarkdown(section.content || '');
+      sec.appendChild(cont);
+      contentDiv.appendChild(sec);
+    });
+  }
+  loader.style.display = 'none';
+  contentDiv.style.display = 'block';
+  document.title = data.title;
+}
+
+function handleFile(file) {
+  if (!file) return;
+  userPickedFile = true;
+  setLoadNote('');
+  if (!file.name.endsWith('.json') && file.type !== 'application/json') {
+    showError('Please select a .json file.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      renderEdition(data);
+    } catch (err) {
+      showError('Failed to parse JSON: ' + err.message);
+    }
+  };
+  reader.onerror = () => showError('Error reading file.');
+  reader.readAsText(file);
+}
+
+fileInput.addEventListener('change', (e) => {
+  if (e.target.files.length) handleFile(e.target.files[0]);
+});
+dropZone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  dropZone.classList.add('dragover');
+});
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+
+async function loadPublishedEdition() {
+  if (location.protocol === 'file:') {
+    setLoadNote('Opened as a local file, so the latest edition cannot be fetched. Choose or drop a JSON file.');
+    return;
+  }
+  const name = plainJsonName(new URLSearchParams(location.search).get('file')) || LATEST_EDITION;
+  const url = new URL(name, location.href);
+  url.search = 't=' + Date.now();
+  let response;
+  try {
+    response = await fetch(url.href, { cache: 'no-store' });
+  } catch (err) {
+    if (userPickedFile) return;
+    setLoadNote('Could not fetch ' + name + '. Choose or drop a JSON file.');
+    return;
+  }
+  if (userPickedFile) return;
+  if (!response.ok) {
+    setLoadNote('No edition at ' + name + ' (' + response.status + '). Choose or drop a JSON file.');
+    return;
+  }
+  let data;
+  try {
+    data = JSON.parse(await response.text());
+  } catch (err) {
+    if (userPickedFile) return;
+    showError('Failed to parse JSON: ' + err.message);
+    setLoadNote(name + ' is not valid JSON. Choose or drop a JSON file.');
+    return;
+  }
+  if (userPickedFile) return;
+  renderEdition(data);
+  if (loader.style.display !== 'none') {
+    setLoadNote(name + ' failed validation. Choose or drop a JSON file.');
+  }
+}
+
+loadPublishedEdition();
+</script>
+</body>
+</html>
