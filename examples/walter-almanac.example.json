@@ -1,0 +1,15 @@
+{
+  "title": "Daily Almanac — example",
+  "date": "2026-12-06",
+  "type": "Almanac",
+  "sections": [
+    {
+      "heading": "Morning",
+      "content": "First paragraph of the morning note.\n\nSecond paragraph, after a blank line."
+    },
+    {
+      "heading": "Evening",
+      "content": "Close the day."
+    }
+  ]
+}

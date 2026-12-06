@@ -107,6 +107,13 @@
     padding-left: 24px;
   }
   .content li { margin-bottom: 5px; }
+  .load-note {
+    margin: 16px auto 0;
+    max-width: 52ch;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
   .error {
     color: #ff6b4a;
     background: rgba(255, 107, 74, 0.12);
@@ -137,10 +144,11 @@
 
   <div class="loader" id="loader">
     <h2>Load DSA Brief Edition</h2>
-    <p style="color: var(--text-secondary); margin: 0 0 20px;">Drop or choose a JSON file. Layout locked to Ephraim’s brief system.</p>
+    <p style="color: var(--text-secondary); margin: 0 0 20px;">Loads the latest edition automatically. Or drop or choose a JSON file. Layout locked to Ephraim’s brief system.</p>
     <label class="file-label" for="fileInput">Choose JSON File</label>
     <input type="file" id="fileInput" accept=".json,application/json">
     <div class="drop-zone" id="dropZone">or drop a .json file here</div>
+    <p id="loadNote" class="load-note" style="display:none;"></p>
     <div id="error" class="error" style="display:none;"></div>
   </div>
 
@@ -159,6 +167,26 @@ const contentDiv = document.getElementById('content');
 const titleEl = document.getElementById('title');
 const metaEl = document.getElementById('meta');
 const errorEl = document.getElementById('error');
+const loadNoteEl = document.getElementById('loadNote');
+const LATEST_EDITION = 'ephraim-dsa-brief-latest.json';
+let userPickedFile = false;
+
+function setLoadNote(msg) {
+  if (!msg) {
+    loadNoteEl.textContent = '';
+    loadNoteEl.style.display = 'none';
+    return;
+  }
+  loadNoteEl.textContent = msg;
+  loadNoteEl.style.display = 'block';
+}
+
+function plainJsonName(value) {
+  if (typeof value !== 'string') return null;
+  if (value.includes('..') || value.includes('/') || value.includes('\\')) return null;
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\.json$/.test(value)) return null;
+  return value;
+}
 
 function showError(msg) {
   errorEl.textContent = msg;
@@ -237,6 +265,8 @@ function renderEdition(data) {
 
 function handleFile(file) {
   if (!file) return;
+  userPickedFile = true;
+  setLoadNote('');
   if (!file.name.endsWith('.json') && file.type !== 'application/json') {
     showError('Please select a .json file.');
     return;
@@ -267,6 +297,45 @@ dropZone.addEventListener('drop', (e) => {
   dropZone.classList.remove('dragover');
   if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
 });
+
+async function loadPublishedEdition() {
+  if (location.protocol === 'file:') {
+    setLoadNote('Opened as a local file, so the latest edition cannot be fetched. Choose or drop a JSON file.');
+    return;
+  }
+  const name = plainJsonName(new URLSearchParams(location.search).get('file')) || LATEST_EDITION;
+  const url = new URL(name, location.href);
+  url.search = 't=' + Date.now();
+  let response;
+  try {
+    response = await fetch(url.href, { cache: 'no-store' });
+  } catch (err) {
+    if (userPickedFile) return;
+    setLoadNote('Could not fetch ' + name + '. Choose or drop a JSON file.');
+    return;
+  }
+  if (userPickedFile) return;
+  if (!response.ok) {
+    setLoadNote('No edition at ' + name + ' (' + response.status + '). Choose or drop a JSON file.');
+    return;
+  }
+  let data;
+  try {
+    data = JSON.parse(await response.text());
+  } catch (err) {
+    if (userPickedFile) return;
+    showError('Failed to parse JSON: ' + err.message);
+    setLoadNote(name + ' is not valid JSON. Choose or drop a JSON file.');
+    return;
+  }
+  if (userPickedFile) return;
+  renderEdition(data);
+  if (loader.style.display !== 'none') {
+    setLoadNote(name + ' failed validation. Choose or drop a JSON file.');
+  }
+}
+
+loadPublishedEdition();
 </script>
 </body>
 </html>
