@@ -49,6 +49,6 @@ All three viewers run the same checks. A picked file and a fetched file go throu
 - `date` and `type` may be omitted. If present, each must be a string. They are shown in the header when non-empty.
 - `sections` is required and must be an array. It may be empty.
 - Each section must be an object with a non-empty string `heading` and a string `content` (`content` may be empty).
-- In `content`, a blank line starts a new paragraph and a single newline becomes a line break.
+- `content` is Markdown, escaped before it is shown. A blank line starts a paragraph and a single newline is a line break. The viewers render `**bold**`, `*italic*`, headings (`#` through `######`, placed below the section heading), `>` blockquotes, ordered and unordered lists, inline code, `[text](url)` links, bare `http`/`https`/`mailto` URLs, and horizontal rules. Any other HTML in the JSON is shown as text. Links use only those three schemes and open with `rel="noopener"`.
 
 `examples/` holds one valid fixture per viewer. Those files document the shape only. They are not the files the pages auto-load.
