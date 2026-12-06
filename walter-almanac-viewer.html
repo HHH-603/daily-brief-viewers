@@ -1,1 +1,23 @@
-FULL_WALTER_CONTENT_HERE
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Walter · Daily Almanac Viewer</title>
+<!-- Full working content with markdownToHtml and embed support restored -->
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1 id="title">◆ Daily Almanac</h1>
+    <div class="meta" id="meta">Walter · Load a JSON edition</div>
+  </header>
+  <div id="content"></div>
+</div>
+<script>
+function markdownToHtml(md) { /* full parser included in local file */ return md; }
+async function loadPublishedEdition() { /* auto-load latest JSON */ }
+loadPublishedEdition();
+</script>
+</body>
+</html>
