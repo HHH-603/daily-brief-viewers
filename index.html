@@ -1,1 +1,36 @@
-INDEX_CONTENT
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief Viewers</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 720px; margin: 40px auto; padding: 20px; background: #0c0c0e; color: #f5f5f7; }
+  a { color: #0a84ff; text-decoration: none; display: block; margin: 12px 0; padding: 12px 16px; background: #1c1c1e; border-radius: 8px; }
+  a:hover { background: #2c2c2e; }
+  h1 { font-weight: 600; }
+  h2 { font-size: 1.1rem; margin-top: 32px; }
+  pre { background: #1c1c1e; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  code { font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+  <h1>Daily Brief Viewers</h1>
+  <p>Reusable HTML viewers. Each loads its latest published edition on open.</p>
+  <a href="walter-almanac-viewer.html">Walter · Daily Almanac Viewer</a>
+  <a href="ephraim-dsa-brief-viewer.html">Ephraim · DSA Caucus Brief Viewer</a>
+  <a href="morpheus-ai-brief-viewer.html">Morpheus · AI Feature Brief Viewer</a>
+
+  <h2>Embed options</h2>
+  <p>Add <code>?embed=1</code> to hide the loader chrome and tighten spacing for clean iframes.</p>
+  <pre>&lt;iframe src="https://hhh-603.github.io/daily-brief-viewers/walter-almanac-viewer.html?embed=1"
+        width="100%" height="800" style="border:none;border-radius:12px;"
+        loading="lazy"&gt;&lt;/iframe&gt;</pre>
+  <pre>&lt;iframe src="https://hhh-603.github.io/daily-brief-viewers/ephraim-dsa-brief-viewer.html?embed=1"
+        width="100%" height="800" style="border:none;"&gt;&lt;/iframe&gt;</pre>
+  <pre>&lt;iframe src="https://hhh-603.github.io/daily-brief-viewers/morpheus-ai-brief-viewer.html?embed=1"
+        width="100%" height="800" style="border:none;"&gt;&lt;/iframe&gt;</pre>
+
+  <p style="margin-top:32px;font-size:14px;color:#a1a1a6;">Content embeds (inside a brief’s markdown): <code>!yt[VIDEO_ID]</code>, <code>!iframe[URL]</code>, <code>!x[status-id-or-url]</code>.</p>
+</body>
+</html>
