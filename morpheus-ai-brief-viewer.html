@@ -4,281 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#05080a">
+<meta name="theme-color" content="#11110f">
 <title>Morpheus · AI Feature Brief Viewer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brief.css">
 <style>
-  :root {
-    --bg: #05080a;
-    --surface: #12161a;
-    --text: #f0f4f8;
-    --text-secondary: #8e9eae;
-    --accent: #00d4c8;
-    --accent-hover: #33e0d6;
-    --border: #2a333a;
-    --spacing: 30px;
-    --radius: 16px;
-  }
-  * { box-sizing: border-box; }
-  html {
-    color-scheme: dark;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-  }
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    overflow-wrap: break-word;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.68;
-    font-size: 17px;
-    -webkit-font-smoothing: antialiased;
-  }
-  .container {
-    max-width: 760px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 60px var(--spacing) 100px;
-    padding:
-      calc(60px + constant(safe-area-inset-top))
-      calc(var(--spacing) + constant(safe-area-inset-right))
-      calc(100px + constant(safe-area-inset-bottom))
-      calc(var(--spacing) + constant(safe-area-inset-left));
-    padding:
-      calc(60px + env(safe-area-inset-top, 0px))
-      calc(var(--spacing) + env(safe-area-inset-right, 0px))
-      calc(100px + env(safe-area-inset-bottom, 0px))
-      calc(var(--spacing) + env(safe-area-inset-left, 0px));
-  }
-  header {
-    margin-bottom: 52px;
-  }
-  h1 {
-    font-size: 42px;
-    font-weight: 700;
-    margin: 0 0 14px 0;
-    letter-spacing: -1px;
-    line-height: 1.12;
-    overflow-wrap: anywhere;
-  }
-  .meta {
-    color: var(--text-secondary);
-    font-size: 15px;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    overflow-wrap: anywhere;
-  }
-  .loader {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 44px 36px;
-    text-align: center;
-    margin-bottom: 52px;
-  }
-  .loader h2 {
-    font-size: 24px;
-    margin: 0 0 18px;
-    font-weight: 600;
-  }
-  input[type="file"] { display: none; }
-  .file-label {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    min-width: 44px;
-    background: var(--accent);
-    color: #041210;
-    padding: 12px 28px;
-    border-radius: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s;
-    font-size: 16px;
-  }
-  .file-label:hover { background: var(--accent-hover); }
-  .drop-zone {
-    margin-top: 22px;
-    padding: 30px;
-    border: 2px dashed var(--border);
-    border-radius: 12px;
-    color: var(--text-secondary);
-    font-size: 15px;
-  }
-  .drop-zone.dragover {
-    border-color: var(--accent);
-    background: rgba(0, 212, 200, 0.1);
-  }
-  section {
-    margin-bottom: 52px;
-    min-width: 0;
-  }
-  h2 {
-    font-size: 26px;
-    font-weight: 600;
-    margin: 0 0 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-    overflow-wrap: anywhere;
-  }
-  .content {
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-  .content p { margin: 0 0 16px; }
-  .content > :first-child { margin-top: 0; }
-  .content h3,
-  .content h4,
-  .content h5,
-  .content h6 {
-    font-weight: 600;
-    line-height: 1.28;
-    margin: 1.15em 0 0.45em;
-    overflow-wrap: anywhere;
-  }
-  .content h3 { font-size: 22px; }
-  .content h4 { font-size: 20px; }
-  .content h5 { font-size: 18.5px; }
-  .content h6 { font-size: 16.5px; }
-  .content ul, .content ol {
-    margin: 0 0 16px;
-    padding-left: 1.35em;
-  }
-  .content li { margin-bottom: 6px; }
-  .content li > ul, .content li > ol { margin: 6px 0 0; }
-  .content blockquote {
-    margin: 0 0 16px;
-    padding: 2px 0 2px 14px;
-    border-left: 3px solid var(--accent);
-  }
-  .content blockquote p { margin: 0; }
-  .content a, .content a:visited {
-    color: var(--accent);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  .content code {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.92em;
-    background: rgba(255, 255, 255, 0.06);
-    padding: 0.05em 0.35em;
-    border-radius: 4px;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  .content pre, .content table {
-    display: block;
-    max-width: 100%;
-    margin: 0 0 16px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .content pre {
-    padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 8px;
-  }
-  .content pre code {
-    white-space: pre;
-    overflow-wrap: normal;
-    word-break: normal;
-    background: none;
-    padding: 0;
-  }
-  .content hr {
-    border: 0;
-    border-top: 1px solid var(--border);
-    margin: 22px 0;
-  }
-  .content strong { font-weight: 600; }
-  .load-note {
-    margin: 16px auto 0;
-    max-width: 52ch;
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--text-secondary);
-  }
-  .error {
-    color: #ff453a;
-    background: rgba(255, 69, 58, 0.14);
-    padding: 18px;
-    border-radius: 12px;
-    margin-top: 18px;
-  }
-  footer {
-    margin-top: 80px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    color: var(--text-secondary);
-    font-size: 13px;
-    text-align: center;
-  }
-  @media (max-width: 600px) {
-    body { font-size: 16px; }
-    .container {
-      padding: 40px 16px 64px;
-      padding:
-        calc(40px + constant(safe-area-inset-top))
-        calc(16px + constant(safe-area-inset-right))
-        calc(64px + constant(safe-area-inset-bottom))
-        calc(16px + constant(safe-area-inset-left));
-      padding:
-        calc(40px + env(safe-area-inset-top, 0px))
-        calc(16px + env(safe-area-inset-right, 0px))
-        calc(64px + env(safe-area-inset-bottom, 0px))
-        calc(16px + env(safe-area-inset-left, 0px));
-    }
-    h1 { font-size: 32px; }
-    h2 { font-size: 22px; }
-    .content h3 { font-size: 19px; }
-    .content h4 { font-size: 18px; }
-    .content h5 { font-size: 17px; }
-    .content h6 { font-size: 16px; }
-    .loader { padding: 28px 16px; }
-  }
-  @media (max-width: 400px) {
-    body { font-size: 15.5px; }
-    .container {
-      padding: 32px 14px 52px;
-      padding:
-        calc(32px + constant(safe-area-inset-top))
-        calc(14px + constant(safe-area-inset-right))
-        calc(52px + constant(safe-area-inset-bottom))
-        calc(14px + constant(safe-area-inset-left));
-      padding:
-        calc(32px + env(safe-area-inset-top, 0px))
-        calc(14px + env(safe-area-inset-right, 0px))
-        calc(52px + env(safe-area-inset-bottom, 0px))
-        calc(14px + env(safe-area-inset-left, 0px));
-    }
-    h1 { font-size: 28px; letter-spacing: -0.5px; }
-    h2 { font-size: 20px; }
-    .content h3 { font-size: 17.5px; }
-    .content h4 { font-size: 16.5px; }
-    .content h5 { font-size: 16px; }
-    .content h6 { font-size: 15px; }
-    .meta { font-size: 13px; }
-    .loader { padding: 22px 14px; }
-  }
-  @media (pointer: coarse) {
-    .drop-zone { display: none; }
-  }
+  :root { --accent: #00d4c8; }
 </style>
 </head>
 <body>
 <div class="container">
-  <header>
+  <header class="masthead">
     <h1 id="title">AI Feature Brief</h1>
-    <div class="meta" id="meta">Morpheus · Load a JSON edition</div>
+    <p class="dek" id="dek" hidden></p>
+    <p class="dateline" id="meta">Morpheus · Load a JSON edition</p>
   </header>
 
   <div class="loader" id="loader">
     <h2>Load AI Brief Edition</h2>
-    <p style="color: var(--text-secondary); margin: 0 0 24px;">Loads the latest edition automatically. Or drop or choose a JSON file. Layout locked to Morpheus’s brief system.</p>
+    <p>Loads the latest edition automatically. Or drop or choose a JSON file. Layout locked to Morpheus’s brief system.</p>
     <label class="file-label" for="fileInput">Choose JSON File</label>
     <input type="file" id="fileInput" accept=".json,application/json">
     <div class="drop-zone" id="dropZone">or drop a .json file here</div>
@@ -289,7 +35,7 @@
   <div id="content" style="display:none;"></div>
 
   <footer>
-    Morpheus · AI Feature Brief Viewer · Single reusable HTML
+    Morpheus · AI Feature Brief Viewer
   </footer>
 </div>
 
@@ -300,6 +46,7 @@ const loader = document.getElementById('loader');
 const contentDiv = document.getElementById('content');
 const titleEl = document.getElementById('title');
 const metaEl = document.getElementById('meta');
+const dekEl = document.getElementById('dek');
 const errorEl = document.getElementById('error');
 const loadNoteEl = document.getElementById('loadNote');
 const LATEST_EDITION = 'morpheus-ai-brief-latest.json';
@@ -561,6 +308,38 @@ function parseList(lines, start, minLevel) {
   return { html: html, next: i };
 }
 
+
+function isAnnotation(raw) {
+  const t = String(raw).trim();
+  if (t.length < 3 || t[0] !== '*' || t[t.length - 1] !== '*') return false;
+  if (t.startsWith('**') || t.endsWith('**')) return false;
+  const inner = t.slice(1, -1);
+  if (inner.includes('*') || !inner.trim()) return false;
+  return true;
+}
+
+function splitKicker(heading) {
+  const match = String(heading).match(/^(\d{1,2}|[IVXLCDM]{1,6})(?:[.)]\s*|\s+)(\S[\s\S]*)$/);
+  if (!match) return { kicker: '', title: heading };
+  return { kicker: match[1], title: match[2] };
+}
+
+function fieldDek(data) {
+  for (const key of ['dek', 'subtitle', 'subheader', 'standfirst']) {
+    if (typeof data[key] === 'string' && data[key].trim()) return data[key].trim();
+  }
+  return '';
+}
+
+function pullItalicDek(content) {
+  const text = String(content || '');
+  const match = text.match(/^\*([^*\n][\s\S]*?)\*(?:\n\n|$)/);
+  if (!match) return null;
+  const inner = match[1].trim();
+  if (inner.length < 12 || inner.includes('*')) return null;
+  return { text: inner, rest: text.slice(match[0].length) };
+}
+
 function renderMarkdown(src) {
   const lines = String(src == null ? '' : src).replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
   let html = '';
@@ -572,8 +351,8 @@ function renderMarkdown(src) {
     }
     const heading = headingParts(lines[i]);
     if (heading) {
-      const level = Math.min(heading.hashes + 2, 6);
-      html += '<h' + level + '>' + renderInline(heading.text) + '</h' + level + '>';
+      const level = heading.hashes >= 4 ? 4 : 3;
+      html += '<h' + level + ' class="subhead">' + renderInline(heading.text) + '</h' + level + '>';
       i++;
       continue;
     }
@@ -583,12 +362,21 @@ function renderMarkdown(src) {
       continue;
     }
     if (isQuote(lines[i])) {
-      const parts = [];
+      const body = [];
+      const cites = [];
       while (i < lines.length && isQuote(lines[i])) {
-        parts.push(renderInline(lines[i].replace(/^>\s?/, '')));
+        const raw = lines[i].replace(/^>\s?/, '');
+        if (/^(?:\u2014|\u2013|--)\s*\S/.test(raw.trim())) {
+          cites.push(renderInline(raw.trim().replace(/^(?:\u2014|\u2013|--)\s*/, '')));
+        } else {
+          body.push(renderInline(raw));
+        }
         i++;
       }
-      html += '<blockquote><p>' + parts.join('<br>') + '</p></blockquote>';
+      let quote = '<blockquote>';
+      if (body.length) quote += '<p>' + body.join('<br>') + '</p>';
+      if (cites.length) quote += '<cite>' + cites.join('<br>') + '</cite>';
+      html += quote + '</blockquote>';
       continue;
     }
     if (listItem(lines[i])) {
@@ -597,12 +385,25 @@ function renderMarkdown(src) {
       i = parsed.next;
       continue;
     }
-    const parts = [];
+    const rawLines = [];
     while (i < lines.length && !isBlank(lines[i]) && !startsBlock(lines[i])) {
-      parts.push(renderInline(lines[i]));
+      rawLines.push(lines[i]);
       i++;
     }
-    html += '<p>' + parts.join('<br>') + '</p>';
+    const raw = rawLines.join('\n');
+    const trimmed = raw.trim();
+    let cls = '';
+    let inner;
+    if (/^\*\*[^*\n]+?:\*\*/.test(trimmed)) {
+      cls = ' class="lead-in"';
+      inner = rawLines.map(renderInline).join('<br>');
+    } else if (isAnnotation(trimmed)) {
+      cls = ' class="annotation"';
+      inner = renderInline(trimmed.slice(1, -1).trim());
+    } else {
+      inner = rawLines.map(renderInline).join('<br>');
+    }
+    html += '<p' + cls + '>' + inner + '</p>';
   }
   return html;
 }
@@ -621,19 +422,55 @@ function renderEdition(data) {
   if (data.type) metaParts.push(data.type);
   metaEl.textContent = metaParts.join(' · ') || 'Morpheus';
 
-  contentDiv.innerHTML = '';
-  const sections = data.sections;
-  if (sections.length === 0) {
-    contentDiv.innerHTML = '<p style="color:var(--text-secondary)">No sections found.</p>';
+  const sections = data.sections.map(section => ({
+    heading: section.heading,
+    content: section.content || ''
+  }));
+  let dekText = fieldDek(data);
+  if (!dekText && sections.length) {
+    const pulled = pullItalicDek(sections[0].content);
+    if (pulled) {
+      dekText = pulled.text;
+      sections[0].content = pulled.rest;
+    }
+  }
+  if (dekText) {
+    dekEl.textContent = dekText;
+    dekEl.hidden = false;
   } else {
-    sections.forEach(section => {
+    dekEl.textContent = '';
+    dekEl.hidden = true;
+  }
+
+  contentDiv.innerHTML = '';
+  if (sections.length === 0) {
+    contentDiv.innerHTML = '<p class="annotation">No sections found.</p>';
+  } else {
+    sections.forEach((section, index) => {
       const sec = document.createElement('section');
+      const split = splitKicker(section.heading);
+      if (split.kicker) {
+        const kicker = document.createElement('p');
+        kicker.className = 'kicker';
+        kicker.textContent = split.kicker;
+        sec.appendChild(kicker);
+      }
       const h2 = document.createElement('h2');
-      h2.textContent = section.heading;
+      h2.textContent = split.title;
       sec.appendChild(h2);
       const cont = document.createElement('div');
       cont.className = 'content';
-      cont.innerHTML = renderMarkdown(section.content || '');
+      if (/apparatus|sources|notes/i.test(section.heading)) cont.classList.add('sources');
+      cont.innerHTML = renderMarkdown(section.content);
+      if (index === 0) {
+        const first = cont.querySelector(':scope > p');
+        if (first && !first.classList.contains('lead-in') && !first.classList.contains('annotation') && !first.querySelector('br')) {
+          const strong = first.querySelector('strong');
+          const text = first.textContent.trim();
+          const mostlyStrong = strong && strong.textContent.length > text.length * 0.8;
+          if (!mostlyStrong && text.length > 180 && /^[A-Za-z\u201c"']/.test(text)) first.classList.add('drop-cap');
+        }
+      }
       sec.appendChild(cont);
       contentDiv.appendChild(sec);
     });
