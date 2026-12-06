@@ -1,0 +1,15 @@
+{
+  "title": "DSA Caucus Brief — example",
+  "date": "2026-12-06",
+  "type": "Caucus Brief",
+  "sections": [
+    {
+      "heading": "Floor",
+      "content": "What moved, and what was held.\n\nA second paragraph for the whip note."
+    },
+    {
+      "heading": "Next",
+      "content": "Hearings and votes on the calendar."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "AI Feature Brief — example",
+  "date": "2026-12-06",
+  "type": "Feature Brief",
+  "sections": [
+    {
+      "heading": "Shipped",
+      "content": "What reached users today.\n\nA second paragraph on the rollout."
+    },
+    {
+      "heading": "Watch",
+      "content": "Models and papers worth a closer look."
+    }
+  ]
+}
