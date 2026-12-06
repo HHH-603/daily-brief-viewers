@@ -1,0 +1,39 @@
+{
+  "title": "AI Feature Brief – 2026-12-05",
+  "date": "2026-12-05",
+  "type": "ai-brief",
+  "sections": [
+    {
+      "heading": "Status",
+      "content": "Topic: AI Exploratory Testing Agents\nFeature: TestMu AI Kane Exploration (KaneAI and Kane CLI)\nEdition: Saturday, 5 December 2026\nEvent date: 30 November 2026, browser access in KaneAI announced [1]\nBuilt: Saturday, 5 December 2026, 18:11 ET\nTelemetry: Fresh · Validator: Clean · Audit fixes: 0"
+    },
+    {
+      "heading": "00 Bottom line",
+      "content": "Kane Exploration sends cloud browser agents through a web app from one URL, maps it and proposes tests for a person to approve [1][2]. The evidence is the vendor's own, and its pages disagree on the recommended policy [1][2].\n\nConfidence: Low (unresolved conflict between vendor pages; no independent test)."
+    },
+    {
+      "heading": "01 What it is",
+      "content": "Kane Exploration, from TestMu AI (formerly LambdaTest), maps a web application from one URL and designs tests from the map [1][2]. It starts from KaneAI or Kane CLI [2].\n\nMaturity: Browser access announced 30 November for the KaneAI Max plan [1][5]; terminal exploration existed in October [5]."
+    },
+    {
+      "heading": "02 How it works",
+      "content": "- Run: a cloud job that \"keeps going after you close the terminal\" [1].\n- Scale: one browser by default, up to 20; a run stops at one hour, 400 actions or 800 model calls [1][3].\n- Checks: console errors, failed requests, broken links, slow requests and accessibility violations on each screen [2]."
+    },
+    {
+      "heading": "03 What it can and cannot do",
+      "content": "- Can: block POST, PUT, PATCH and DELETE requests under a read-only policy [1].\n- Cannot: pass a login without a test account, or run the tests it writes [1].\n- Default: the default policy may \"create, edit and delete records\" [2][3].\n- Vendor demo: on a practice store, six runs gave 15 screens, 21 flows, 64 findings and 23 proposed tests; the first four recorded nothing [4].\n\nPremise sketch\n\n- Claim: A map built from observed behavior can record today's bugs as correct behavior.\n- Supporting observation or source: \"A test written from observed behavior can accept a bug as correct\" [1].\n- Bridging premise required: Reviewers compare each proposed test with intended behavior.\n- What this does not establish: How often findings are real defects."
+    },
+    {
+      "heading": "04 Assessment",
+      "content": "Steelman of the opposing case: An agent without a specification cannot know business rules, and the vendor \"treats every finding as a lead\" [4]. Read-only \"can't stop an app that changes data on an ordinary page load\" [3], so a first run could alter records.\n\nJudgment: A read-only first run on a staging copy could reveal untested paths if people verify every issue and test [1][3][4].\n\nConfidence: Low. Basis: two vendor pages in conflict [1][2], a vendor demo [4] and one news report [5]; no outside test.\n\nUncertainty: Which policy the vendor recommends: the launch article says \"choose Read-only\" [1]; the documentation calls \"Allow changes\" \"the recommended option\" [2]. Also unknown: how many findings are real defects.\n\nAlternatives:\n- Inference: a breadth scanner with test drafting added [2].\n- Inference: review effort moves rather than shrinks [1][4].\n\nWhat would change this assessment:\n- One vendor-stated policy recommendation.\n- Independent false-finding and defect-catch rates."
+    },
+    {
+      "heading": "05 Leverage and relevance",
+      "content": "Personal leverage: The method transfers without the tool: list screens, flows and do-not-touch controls before an exploratory session, then group findings by rule [4].\n\nPossible future work relevance:\n\nPossibilities only: depends on future company policy, approved tools and data-handling rules; nothing assumes current authorization.\n\n- Inference: FinTech EBPP client-implementation QA could one day map payment screens, the docs' suggested \"Payments and refunds\" objective, against test coverage [2].\n- Confidentiality: client data stays out of any tool; AI tools are not authorized at your company today [2][3]."
+    },
+    {
+      "heading": "06 Apparatus",
+      "content": "Sources\n\n1. TestMu AI, Kane Exploration Maps Your Whole Web App Before You Test It (vendor blog, Shantanu Wali). Event: 30 Nov 2026 launch of Kane Exploration in KaneAI and Kane CLI. Published: 30 Nov 2026. Accessed: 5 Dec 2026 18:03 ET; re-fetched 5 Dec 2026 18:11 ET. Type: primary (vendor blog). https://www.testmuai.com/blog/introducing-kane-exploration/\n2. TestMu AI Docs, Kane Exploration in KaneAI: Map Your Web App and Design Tests From It. Event: documentation of setup, policies, findings and test design for the 30 Nov 2026 launch. Published: undated living page (prints \"Last updated on Nov 30, 2026\"). Accessed: 5 Dec 2026 18:03 ET; re-fetched 5 Dec 2026 18:11 ET. Type: primary (official documentation). https://www.testmuai.com/support/docs/kane-ai-exploration-guide/\n3. TestMu AI Docs, Exploration: map your app and design tests from it (Kane CLI). Event: documentation of Kane CLI exploration flags, limits and data policy. Published: undated living page (prints \"Last updated on Dec 2, 2026\"). Accessed: 5 Dec 2026 18:03 ET; re-fetched 5 Dec 2026 18:11 ET. Type: primary (official documentation). https://www.testmuai.com/support/docs/kane-cli-exploration/\n4. TestMu AI, How Kane Exploration Mapped a 15-Screen Store That Had No Spec (vendor blog, Shantanu Wali). Event: vendor walkthrough of six runs made on 24 Oct 2026, published with the 30 Nov 2026 launch. Published: 30 Nov 2026. Accessed: 5 Dec 2026 18:03 ET; re-fetched 5 Dec 2026 18:11 ET. Type: primary (vendor blog). https://www.testmuai.com/blog/kane-exploration-for-app-without-spec/\n5. Data Phoenix, TestMu AI announces browser access to Kane Exploration (DP News Team). Event: 30 Nov 2026 announcement. Published: 30 Nov 2026. Accessed: 5 Dec 2026 18:03 ET; re-fetched 5 Dec 2026 18:11 ET. Type: secondary (reporting). https://dataphoenix.info/news/testmu-ai-kane-exploration-launch\n\nLimitations: Coverage limited to checked primary documentation and recent releases; registry of prior briefs does not cover external benchmarks or user reports; evaluative claims labeled and grounded only in cited material; vendor documentation and a vendor demo plus one news report, not tested hands-on, with the demo figures not independently verified.\n\nMethod\n\n- Evidence ledger written before drafting; every quotation re-checked word for word against this build's own fetch of each page.\n- Counter-search for independent tests or criticism of Kane Exploration found no outside test; the strongest counter (the vendor's own side-effect and review warnings, sources 3 and 4) appears in the steelman.\n- Confidence follows fixed caps: one non-primary source caps at Moderate; an unresolved conflict between primary sources caps at Low; an untestable claim caps at Moderate."
+    }
+  ]
+}
